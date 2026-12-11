@@ -1,0 +1,9 @@
+{
+  "name": "Accueil des invités",
+  "short_name": "Accueil",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf6f1",
+  "theme_color": "#c8571d",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
