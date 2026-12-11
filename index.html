@@ -6,21 +6,32 @@
 <meta name="theme-color" content="#c8571d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <title>Accueil des invités</title>
 <style>
 :root{
-  --bg:#faf6f1; --card:#fff; --ink:#22201d; --mut:#7a736b; --line:#ece4da;
-  --acc:#c8571d; --acc2:#f2e3d6;
+  --bg:#fbf6ef; --card:#fffdf9; --ink:#2b2420; --mut:#8a7d70; --line:#eee1d0;
+  --acc:#e2701f; --acc2:#fbe6d3; --gold:#c9a45c; --grad:linear-gradient(135deg,#f08a3c 0%,#e2701f 45%,#c9531a 100%);
+  --serif:"Cormorant Garamond",Georgia,serif; --script:"Great Vibes","Snell Roundhand",cursive;
   --ok:#15803d; --okbg:#dcfce7; --warn:#b45309; --warnbg:#fef3c7;
   --bad:#b91c1c; --badbg:#fee2e2; --ora:#c2410c; --orabg:#ffedd5; --info:#1d4ed8; --infobg:#dbeafe;
   --r:16px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;color:var(--ink);font:16px/1.45 "Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg) radial-gradient(circle at 100% 0,rgba(240,138,60,.13),transparent 42%) fixed, var(--bg) radial-gradient(circle at 0 100%,rgba(201,164,92,.14),transparent 45%) fixed;background-color:var(--bg)}
+h1,h2,h3,.serif{font-family:var(--serif);letter-spacing:.2px}
+h2{font-size:22px!important;font-weight:600}
+.sheet .sh-h h3{font-size:24px!important;font-weight:700}
+.mono{font-family:var(--script);color:var(--ink);line-height:1}
+.rings{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--gold);font-family:var(--serif);font-weight:700;font-size:15px;color:var(--acc);background:#fffdf9;flex:none}
+.floral{position:fixed;pointer-events:none;z-index:0;opacity:.5}
+.app,.login{position:relative;z-index:1}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--acc2);font-weight:600}
 button:disabled{opacity:.45}
-button.pri{background:var(--acc);color:#fff}
+button.pri{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(226,112,31,.28)}
 button.ghost{background:transparent;border:1px solid var(--line)}
 button.danger{background:var(--badbg);color:var(--bad)}
 input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}
@@ -28,21 +39,21 @@ input:focus,select:focus{border-color:var(--acc)}
 label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
 .hidden{display:none!important}
 .app{max-width:720px;margin:0 auto;min-height:100vh;padding-bottom:84px}
-header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:5;background:rgba(251,246,239,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
 header.top .ev{flex:1;min-width:0}
-header.top .ev b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header.top .ev small{color:var(--mut)}
+header.top .ev b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--serif);font-size:20px;font-weight:700}
+header.top .ev small{color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:99px;background:var(--okbg);color:var(--ok);font-weight:600;white-space:nowrap}
 .chip.warn{background:var(--warnbg);color:var(--warn)} .chip.bad{background:var(--badbg);color:var(--bad)}
 .chip i{width:8px;height:8px;border-radius:50%;background:currentColor}
 main{padding:16px}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,253,249,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs button{flex:1;max-width:240px;background:none;border-radius:0;padding:10px 4px 12px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
 nav.tabs button span{font-size:22px;line-height:1}
 nav.tabs button.on{color:var(--acc)}
 .demo{background:var(--warnbg);color:var(--warn);font-size:13px;padding:8px 16px;text-align:center}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
-.scanbtn{width:100%;padding:26px 16px;font-size:20px;background:var(--acc);color:#fff;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 6px 18px rgba(200,87,29,.25)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(120,80,40,.05)}
+.scanbtn{width:100%;padding:28px 16px;font-size:22px;font-family:var(--serif);font-weight:700;letter-spacing:.3px;background:var(--grad);color:#fff;border-radius:22px;border:1px solid rgba(201,164,92,.5);display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 6px 18px rgba(200,87,29,.25)}
 .scanbtn span{font-size:30px}
 .search{position:relative;margin:16px 0 8px}
 .search input{padding:16px 16px 16px 44px;font-size:17px;border-radius:14px}
@@ -61,10 +72,10 @@ nav.tabs button.on{color:var(--acc)}
 h2{font-size:18px;margin:22px 0 10px} h2:first-child{margin-top:0}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.kpi b{display:block;font-size:26px;line-height:1.1}
+.kpi b{display:block;font-size:30px;line-height:1.1;font-family:var(--serif);font-weight:700}
 .kpi small{color:var(--mut)}
 .bar{height:10px;border-radius:99px;background:#efe7dd;overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:var(--ok)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--acc))}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:8px}
 .tcell{border-radius:14px;padding:10px;background:#fff;border:1px solid var(--line);text-align:left;font-weight:400}
 .tcell b{font-size:17px}
@@ -82,7 +93,7 @@ h2{font-size:18px;margin:22px 0 10px} h2:first-child{margin-top:0}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 @keyframes fade{from{opacity:0}}
 .hd-new{background:var(--infobg)!important} .hd-partial{background:var(--warnbg)!important} .hd-full{background:var(--badbg)!important} .hd-ok{background:var(--okbg)!important} .hd-ora{background:var(--orabg)!important}
-.bigtable{font-size:56px;font-weight:800;line-height:1;margin:6px 0}
+.bigtable{font-size:64px;font-weight:700;line-height:1;margin:6px 0;font-family:var(--serif);color:var(--acc)}
 .stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0}
 .stepper button{width:64px;height:64px;border-radius:50%;font-size:30px;padding:0}
 .stepper output{font-size:48px;font-weight:800;min-width:70px;text-align:center}
@@ -92,6 +103,7 @@ h2{font-size:18px;margin:22px 0 10px} h2:first-child{margin-top:0}
 .hist{font-size:14px;color:var(--mut);margin:6px 0 0;padding-left:18px}
 .choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line);margin-bottom:8px;font-weight:400}
 .choice.rec{border-color:var(--ok);box-shadow:0 0 0 2px var(--okbg)}
+.choice b,.item .nm{font-family:var(--serif);font-size:19px;font-weight:700}
 .choice.no{opacity:.55}
 .choice b{font-size:18px}
 .pin{letter-spacing:10px;font-size:28px;text-align:center}
@@ -107,13 +119,19 @@ h2{font-size:18px;margin:22px 0 10px} h2:first-child{margin-top:0}
 table.simple{width:100%;border-collapse:collapse;font-size:14px}
 table.simple td,table.simple th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
 .login{max-width:380px;margin:0 auto;padding:12vh 24px 24px;text-align:center}
-.login h1{font-size:24px;margin:8px 0 4px}
+.login h1{font-size:30px;margin:8px 0 4px;font-weight:700}
+.login .names{font-family:var(--script);font-size:54px;line-height:1.1;margin:6px 0 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.login .date{font-family:var(--serif);font-size:18px;letter-spacing:3px;text-transform:uppercase;color:var(--mut)}
+.login .seal{width:120px;height:120px;margin:0 auto;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--script);font-size:56px;color:var(--ink);background:#fffdf9;box-shadow:0 0 0 8px rgba(201,164,92,.12)}
+.login .seal span{font-size:28px;color:var(--acc);margin:0 2px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{padding:8px 12px;font-size:14px;background:#fff;border:1px solid var(--line)}
-.seg button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.seg button.on{background:var(--grad);color:#fff;border-color:var(--acc)}
 </style>
 </head>
 <body>
+<svg class="floral" style="right:-30px;top:-20px;width:200px" viewBox="0 0 200 200"><g fill="none" stroke="#e2701f" stroke-width="1.2" opacity=".55"><path d="M40 190C70 140 110 110 190 90"/><path d="M90 140c-10-25 5-45 25-50-5 25-10 40-25 50z"/><path d="M130 115c0-25 20-40 40-40-8 22-20 35-40 40z"/><path d="M60 165c-20-10-25-35-12-50 8 20 12 35 12 50z"/></g><g fill="#f08a3c" opacity=".5"><circle cx="170" cy="70" r="9"/><circle cx="160" cy="58" r="6"/><circle cx="182" cy="60" r="6"/></g></svg>
+<svg class="floral" style="left:-40px;bottom:60px;width:180px;transform:rotate(180deg)" viewBox="0 0 200 200"><g fill="none" stroke="#c9a45c" stroke-width="1.2" opacity=".6"><path d="M40 190C70 140 110 110 190 90"/><path d="M90 140c-10-25 5-45 25-50-5 25-10 40-25 50z"/><path d="M130 115c0-25 20-40 40-40-8 22-20 35-40 40z"/></g></svg>
 <div id="root"></div>
 <div class="toasts" id="toasts"></div>
 
@@ -851,7 +869,7 @@ function render(fromSync) {
   if (!$('#shell')) {
     root.innerHTML = `<div class="app" id="shell">
       ${DEMO ? '<div class="demo">Mode démo : les données restent sur cet appareil. Voir le guide pour brancher Supabase.</div>' : ''}
-      <header class="top"><div class="ev"><b id="evname"></b><small id="who"></small></div><span id="status" class="chip"></span>
+      <header class="top"><div class="rings">F&amp;G</div><div class="ev"><b id="evname"></b><small id="who"></small></div><span id="status" class="chip"></span>
         <button class="ghost small" id="logout" style="padding:8px 10px">Quitter</button></header>
       <main id="view"></main>
       <nav class="tabs" id="tabs"></nav></div>`;
@@ -873,9 +891,10 @@ function render(fromSync) {
 function renderLogin(root) {
   root.innerHTML = `<div class="login">
     ${DEMO ? '<div class="alert warn small">Mode démo · codes : <b>0000</b> responsable, <b>1111</b> ou <b>2222</b> accueil</div>' : ''}
-    <div style="font-size:44px">💍</div>
-    <h1>${esc(S.settings.event_name || 'Accueil des invités')}</h1>
-    <p class="muted">Contrôle des billets à l'entrée</p>
+    <div class="seal">F<span>&amp;</span>G</div>
+    <div class="names">Fortune &amp; Guy</div>
+    <div class="date">11 · 12 · 2026 · Saphir Akwa</div>
+    <p class="muted serif" style="font-size:18px;font-style:italic;margin-top:14px">Accueil des invités</p>
     <label style="text-align:left">Votre code</label>
     <input id="pin" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
     <button class="pri" id="go" style="width:100%;margin-top:14px;padding:16px">Entrer</button>

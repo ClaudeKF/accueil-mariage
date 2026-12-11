@@ -1,5 +1,5 @@
 // Garde une copie de l'application sur le téléphone pour qu'elle s'ouvre même sans réseau.
-const CACHE = 'billets-v2';
+const CACHE = 'billets-v3';
 const FILES = ['./', './index.html', './config.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {
